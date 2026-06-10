@@ -1,0 +1,709 @@
+﻿<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinetickĂˇ DlaĹľdice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f5f4f0;
+  --surface:  #ffffff;
+  --border:   #e8e6df;
+  --text:     #1a1916;
+  --muted:    #9a9690;
+  --accent:   #1a1916;
+  --green:    #2d7a4f;
+  --green-bg: #eef7f2;
+  --yellow:   #b5860d;
+  --yellow-bg:#fdf8ee;
+  --blue:     #1d5fa8;
+  --blue-bg:  #eef3fb;
+  --mono: 'DM Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* â”€â”€ HEADER â”€â”€ */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.logo-icon svg { width: 16px; height: 16px; }
+
+.logo-name {
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: -.01em;
+}
+
+.live-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--muted);
+  letter-spacing: .05em;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* â”€â”€ MAIN â”€â”€ */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* â”€â”€ PAGE TITLE â”€â”€ */
+.page-title {
+  margin-bottom: 32px;
+}
+
+.page-title h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  margin-bottom: 4px;
+}
+
+.page-title p {
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+/* â”€â”€ CARDS â”€â”€ */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.card-label {
+  font-family: var(--mono);
+  font-size: .68rem;
+  color: var(--muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.card-badge {
+  font-family: var(--mono);
+  font-size: .65rem;
+  border-radius: 100px;
+  padding: 3px 9px;
+  font-weight: 500;
+}
+
+.badge-green  { background: var(--green-bg);  color: var(--green);  }
+.badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
+.badge-blue   { background: var(--blue-bg);   color: var(--blue);   }
+
+.card-value {
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.card-unit {
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+.battery-track {
+  margin-top: 16px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.battery-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--blue);
+  transition: width 1s ease;
+}
+
+/* â”€â”€ BOTTOM GRID â”€â”€ */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+}
+
+/* â”€â”€ PANEL â”€â”€ */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.panel-title {
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: -.01em;
+}
+
+.panel-sub {
+  font-family: var(--mono);
+  font-size: .68rem;
+  color: var(--muted);
+}
+
+/* â”€â”€ BAR CHART â”€â”€ */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 120px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--border);
+  transition: background .2s;
+  position: relative;
+  cursor: default;
+}
+
+.bar.today { background: var(--accent); }
+
+.bar:hover { background: #555; }
+.bar.today:hover { background: #333; }
+
+.bar-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  font-family: var(--mono);
+  font-size: .6rem;
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.bar:hover .bar-tooltip { display: block; }
+
+.bar-day {
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--muted);
+}
+
+/* â”€â”€ STATUS PANEL â”€â”€ */
+.status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 8px;
+  transition: background .15s;
+}
+
+.status-row:hover { background: var(--bg); }
+
+.status-key {
+  font-size: .82rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.status-val {
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot-on  { width:7px; height:7px; border-radius:50%; background:var(--green);  animation: blink 2s ease-in-out infinite; }
+.dot-off { width:7px; height:7px; border-radius:50%; background:var(--border); }
+
+/* â”€â”€ HOW SECTION â”€â”€ */
+.how {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.how-title {
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: -.01em;
+  margin-bottom: 20px;
+}
+
+.how-steps {
+  display: flex;
+  gap: 0;
+  position: relative;
+}
+
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.how-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.how-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: .65rem;
+  color: var(--muted);
+}
+
+.how-step-text {
+  font-size: .75rem;
+  color: var(--muted);
+  line-height: 1.4;
+  padding: 0 4px;
+}
+
+/* â”€â”€ FOOTER â”€â”€ */
+footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-txt {
+  font-family: var(--mono);
+  font-size: .65rem;
+  color: var(--muted);
+}
+
+/* â”€â”€ RESPONSIVE â”€â”€ */
+@media (max-width: 720px) {
+  header { padding: 0 20px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+  .bottom-grid { grid-template-columns: 1fr; }
+  .how-steps { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .how-steps::before { display: none; }
+  .how-step { flex-direction: row; text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+        <path d="M8 2v12M8 14l-4-4M8 14l4-4"/>
+      </svg>
+    </div>
+    <span class="logo-name">KinetickĂˇ DlaĹľdice</span>
+  </div>
+  <div class="live-pill">
+    <span class="live-dot"></span>
+    <span id="clock">--:--:--</span>
+  </div>
+</header>
+
+<main>
+  <div class="page-title">
+    <h1>Dashboard</h1>
+    <p>NĂˇĹˇlapnĂ˝ generĂˇtor elektĹ™iny â€” data z Arduino Nano pĹ™es MQTT</p>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="cards">
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">Kroky celkem</span>
+        <span class="card-badge badge-green" id="steps-delta">+0 dnes</span>
+      </div>
+      <div class="card-value" id="steps">â€”</div>
+      <div class="card-unit">krokĹŻ</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">VygenerovĂˇno</span>
+        <span class="card-badge badge-yellow" id="energy-delta">celkem</span>
+      </div>
+      <div class="card-value" id="energy">â€”</div>
+      <div class="card-unit">Wh</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-label">Baterie</span>
+        <span class="card-badge badge-blue" id="voltage-badge">â€”V</span>
+      </div>
+      <div class="card-value" id="battery">â€”</div>
+      <div class="card-unit">%</div>
+      <div class="battery-track">
+        <div class="battery-fill" id="battery-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom-grid">
+    <!-- BAR CHART -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Kroky â€” poslednĂ­ch 7 dnĂ­</span>
+        <span class="panel-sub" id="week-total">naÄŤĂ­tĂˇnĂ­â€¦</span>
+      </div>
+      <div class="chart" id="chart"></div>
+    </div>
+
+    <!-- STATUS -->
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Stav systĂ©mu</span>
+      </div>
+      <div class="status-list">
+        <div class="status-row">
+          <span class="status-key">LED pĂˇsky</span>
+          <span class="status-val">
+            <span id="led-dot" class="dot-off"></span>
+            <span id="led-val">â€”</span>
+          </span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">SvÄ›tlo</span>
+          <span class="status-val" id="lux-val">â€” lux</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">Proud</span>
+          <span class="status-val" id="current-val">â€” mA</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">NapÄ›tĂ­</span>
+          <span class="status-val" id="voltage-val">â€” V</span>
+        </div>
+        <div class="status-row">
+          <span class="status-key">PoslednĂ­ data</span>
+          <span class="status-val" id="last-update">â€”</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how">
+    <div class="how-title">Jak to funguje</div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-num">1</div>
+        <div class="how-step-text">Krok stlaÄŤĂ­ dlaĹľdici</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">2</div>
+        <div class="how-step-text">LineĂˇrnĂ­ dynamo generuje proud</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">3</div>
+        <div class="how-step-text">Arduino Nano mÄ›Ĺ™Ă­ a Ĺ™Ă­dĂ­</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">4</div>
+        <div class="how-step-text">ESP8266 odesĂ­lĂˇ pĹ™es MQTT</div>
+      </div>
+      <div class="how-step">
+        <div class="how-step-num">5</div>
+        <div class="how-step-text">Energie nabĂ­jĂ­ baterii, v noci svĂ­tĂ­ LED</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span class="footer-txt">SOĹ  & SOU â€” Projekt KinetickĂˇ DlaĹľdice 2025</span>
+  <span class="footer-txt" id="record-count">â€” zĂˇznamĹŻ</span>
+</footer>
+
+<script>
+// â”€â”€ Konfigurace â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ZmÄ›Ĺte na adresu vaĹˇeho serveru
+const API = location.protocol === 'file:' ? 'http://localhost:3000/api' : `${location.origin}/api`;
+
+// Simulace (odstraĹte pokud je server ĹľivĂ˝)
+const DEMO = false;
+
+// â”€â”€ Hodiny â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+function tick() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('cs-CZ');
+}
+tick();
+setInterval(tick, 1000);
+
+// â”€â”€ Fetch helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function fetchLatest() {
+  if (DEMO) return demoLatest();
+  try {
+    const r = await fetch(`${API}/latest`, { cache: 'no-store' });
+    return r.json();
+  } catch (error) {
+    console.warn('API latest nedostupne:', error.message);
+    return null;
+  }
+}
+
+async function fetchWeek() {
+  if (DEMO) return demoWeek();
+  try {
+    const r = await fetch(`${API}/week`, { cache: 'no-store' });
+    return r.json();
+  } catch (error) {
+    console.warn('API week nedostupne:', error.message);
+    return [];
+  }
+}
+
+async function fetchStats() {
+  if (DEMO) return demoStats();
+  try {
+    const r = await fetch(`${API}/stats`, { cache: 'no-store' });
+    return r.json();
+  } catch (error) {
+    console.warn('API stats nedostupne:', error.message);
+    return null;
+  }
+}
+
+// â”€â”€ Demo data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+let demoSteps = 8432;
+function demoLatest() {
+  demoSteps += Math.random() > .7 ? 1 : 0;
+  const h = new Date().getHours();
+  const lux = h >= 6 && h < 20 ? 420 + Math.random()*80 : 12 + Math.random()*8;
+  return {
+    steps: demoSteps,
+    energy_wh: 1.2418,
+    voltage_v: 3.82,
+    current_ma: 48.2,
+    lux: lux,
+    led_on: lux < 50 ? 1 : 0,
+    recorded_at: new Date().toISOString(),
+  };
+}
+function demoWeek() {
+  const days = ['Po','Ăšt','St','ÄŚt','PĂˇ','So','Ne'];
+  const vals  = [1840,3210,2750,4100,3890,5200,demoSteps];
+  const today = new Date();
+  return days.map((_, i) => {
+    const d = new Date(today); d.setDate(d.getDate() - (6 - i));
+    return { day: d.toISOString().split('T')[0], steps: vals[i], energy_wh: (vals[i]*0.000148).toFixed(4) };
+  });
+}
+function demoStats() {
+  return { total_steps: demoSteps, total_energy_wh: 1.2418, record_count: 312 };
+}
+
+// â”€â”€ Aktualizace karet â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function updateLatest() {
+  const d = await fetchLatest();
+  if (!d || d.steps === undefined) {
+    document.getElementById('last-update').textContent = 'cekam na data';
+    return;
+  }
+
+  document.getElementById('steps').textContent   = d.steps.toLocaleString('cs-CZ');
+  document.getElementById('energy').textContent  = parseFloat(d.energy_wh).toFixed(3);
+  document.getElementById('steps-delta').textContent = `+${Math.floor(d.steps % 1000)} dnes`;
+
+  // NapÄ›tĂ­ â†’ % baterie (3.0V = 0%, 4.2V = 100%)
+  const v = parseFloat(d.voltage_v);
+  const pct = Math.max(0, Math.min(100, ((v - 3.0) / 1.2) * 100)).toFixed(0);
+  document.getElementById('battery').textContent       = pct;
+  document.getElementById('battery-fill').style.width  = pct + '%';
+  document.getElementById('voltage-badge').textContent = v.toFixed(2) + ' V';
+
+  // Status
+  document.getElementById('lux-val').textContent     = parseFloat(d.lux).toFixed(0) + ' lux';
+  document.getElementById('current-val').textContent = parseFloat(d.current_ma).toFixed(1) + ' mA';
+  document.getElementById('voltage-val').textContent = v.toFixed(2) + ' V';
+
+  const ledOn = d.led_on === 1 || d.led_on === true;
+  document.getElementById('led-dot').className = ledOn ? 'dot-on' : 'dot-off';
+  document.getElementById('led-val').textContent = ledOn ? 'SvĂ­tĂ­' : 'Vypnuto';
+
+  const ts = new Date(d.recorded_at);
+  document.getElementById('last-update').textContent =
+    ts.toLocaleTimeString('cs-CZ', {hour:'2-digit', minute:'2-digit'});
+}
+
+// â”€â”€ Graf â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function updateChart() {
+  const rows = await fetchWeek();
+  if (!rows || !rows.length) return;
+
+  const maxSteps = Math.max(...rows.map(r => r.steps));
+  const total = rows.reduce((s,r) => s + r.steps, 0);
+  document.getElementById('week-total').textContent =
+    total.toLocaleString('cs-CZ') + ' krokĹŻ';
+
+  const chart = document.getElementById('chart');
+  chart.innerHTML = '';
+
+  const dayNames = { Mon:'Po', Tue:'Ăšt', Wed:'St', Thu:'ÄŚt', Fri:'PĂˇ', Sat:'So', Sun:'Ne' };
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  rows.forEach(row => {
+    const d = new Date(row.day);
+    const shortDay = d.toLocaleDateString('en-US', {weekday:'short'}).slice(0,3);
+    const label = dayNames[shortDay] || shortDay;
+    const pct = maxSteps ? (row.steps / maxSteps) * 100 : 0;
+    const isToday = row.day === todayStr;
+
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.innerHTML = `
+      <div class="bar${isToday ? ' today' : ''}" style="height:${Math.max(pct,4)}%" >
+        <span class="bar-tooltip">${parseInt(row.steps).toLocaleString('cs-CZ')}</span>
+      </div>
+      <span class="bar-day">${label}</span>`;
+    chart.appendChild(col);
+  });
+}
+
+// â”€â”€ Stats â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function updateStats() {
+  const s = await fetchStats();
+  if (s && s.record_count !== undefined) {
+    document.getElementById('record-count').textContent =
+      parseInt(s.record_count).toLocaleString('cs-CZ') + ' zĂˇznamĹŻ';
+  }
+}
+
+// â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+async function init() {
+  await Promise.all([updateLatest(), updateChart(), updateStats()]);
+}
+
+init();
+setInterval(updateLatest, 5000);
+setInterval(() => { updateChart(); updateStats(); }, 30000);
+</script>
+</body>
+</html>
+
+
+

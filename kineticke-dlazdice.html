@@ -1,0 +1,907 @@
+﻿<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinetickĂˇ DlaĹľdice â€” Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111418;
+    --surface2: #181c22;
+    --border: #1f2630;
+    --accent: #00e5a0;
+    --accent2: #00a8ff;
+    --accent3: #ffe44d;
+    --text: #e8edf3;
+    --muted: #5a6475;
+    --danger: #ff4d6a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* animated grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-blob {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-blob.g1 { background: var(--accent); top: -200px; left: -100px; animation: drift 12s ease-in-out infinite alternate; }
+  .glow-blob.g2 { background: var(--accent2); bottom: -200px; right: -100px; animation: drift 16s ease-in-out infinite alternate-reverse; }
+
+  @keyframes drift {
+    from { transform: translate(0,0); }
+    to   { transform: translate(60px, 40px); }
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    animation: pulse-border 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,229,160,.4); }
+    50%      { box-shadow: 0 0 0 8px rgba(0,229,160,0); }
+  }
+
+  .logo-icon svg { width: 22px; height: 22px; }
+
+  .logo-text h1 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .logo-text span {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    color: var(--accent);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    color: var(--muted);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50%      { opacity: .3; }
+  }
+
+  /* MAIN */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+  }
+
+  /* hero section */
+  .hero {
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    color: var(--accent);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h2 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    margin-bottom: 20px;
+  }
+
+  .hero h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: #8a95a5;
+    font-size: .95rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 400;
+  }
+
+  /* tile illustration */
+  .tile-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tile-anim {
+    width: 120px;
+    height: 120px;
+    position: relative;
+  }
+
+  .tile-base {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a2030, #0f1520);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tile-base::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(0,229,160,.08));
+  }
+
+  .tile-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: press 2.4s ease-in-out infinite;
+  }
+
+  @keyframes press {
+    0%,100%  { transform: translate(-50%,-50%) scaleY(1); }
+    40%      { transform: translate(-50%,-50%) scaleY(.7); }
+    55%      { transform: translate(-50%,-50%) scaleY(1.1); }
+  }
+
+  .tile-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .energy-line {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .energy-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -40%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: flow 2.4s ease-in-out infinite;
+  }
+  @keyframes flow {
+    from { left: -40%; }
+    to   { left: 100%; }
+  }
+
+  /* STAT CARDS */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .68rem;
+    color: var(--muted);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s;
+    cursor: default;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--card-color, var(--accent)), transparent);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card.c-steps { --card-color: var(--accent); }
+  .card.c-energy { --card-color: var(--accent3); }
+  .card.c-battery { --card-color: var(--accent2); }
+
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--surface2);
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+  }
+
+  .card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .card-value {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .card.c-steps .card-value { color: var(--accent); }
+  .card.c-energy .card-value { color: var(--accent3); }
+  .card.c-battery .card-value { color: var(--accent2); }
+
+  .card-unit {
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    color: var(--muted);
+  }
+
+  .card-delta {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    color: var(--accent);
+    background: rgba(0,229,160,.08);
+    border: 1px solid rgba(0,229,160,.2);
+    border-radius: 100px;
+    padding: 4px 10px;
+  }
+
+  /* battery visual */
+  .battery-bar-wrap {
+    margin-top: 14px;
+    background: var(--surface2);
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .battery-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent2), #5af);
+    width: 73%;
+    animation: bat-pulse 3s ease-in-out infinite;
+  }
+  @keyframes bat-pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .7; }
+  }
+
+  /* CHART AREA */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .panel-title {
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-title span {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    color: var(--accent);
+    background: rgba(0,229,160,.08);
+    border: 1px solid rgba(0,229,160,.2);
+    border-radius: 100px;
+    padding: 3px 10px;
+  }
+
+  /* bar chart */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 140px;
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    transition: opacity .3s;
+    cursor: default;
+  }
+  .bar:hover { opacity: .8; }
+  .bar:hover::after {
+    content: attr(data-val);
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: .6rem;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .bar-day {
+    font-family: 'Space Mono', monospace;
+    font-size: .6rem;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+
+  /* light mode indicator */
+  .light-status {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .light-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: .82rem;
+  }
+
+  .light-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .light-indicator.on {
+    background: var(--accent3);
+    box-shadow: 0 0 10px var(--accent3);
+    animation: blink 2s ease-in-out infinite;
+  }
+  .light-indicator.off {
+    background: var(--muted);
+  }
+
+  /* HOW IT WORKS */
+  .how-section { margin-bottom: 20px; }
+
+  .steps-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .step-item {
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background .3s;
+  }
+  .step-item:last-child { border-right: none; }
+  .step-item:hover { background: var(--surface2); }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: .6rem;
+    color: var(--accent);
+    letter-spacing: .1em;
+    opacity: .7;
+  }
+
+  .step-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .step-text {
+    font-size: .75rem;
+    color: #8a95a5;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .step-arrow {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    font-size: .6rem;
+    color: var(--accent);
+  }
+  .step-item:last-child .step-arrow { display: none; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+
+  .footer-note strong {
+    color: var(--accent);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header { padding: 20px 24px; }
+    main { padding: 32px 24px 60px; }
+    .hero { grid-template-columns: 1fr; }
+    .tile-visual { display: none; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .chart-grid { grid-template-columns: 1fr; }
+    .steps-flow { grid-template-columns: 1fr 1fr; }
+    .hero h2 { font-size: 2.2rem; }
+  }
+
+  @media (max-width: 600px) {
+    .cards { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-blob g1"></div>
+<div class="glow-blob g2"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00e5a0" stroke-width="2">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>KinetickĂˇ DlaĹľdice</h1>
+      <span>Energy Dashboard</span>
+    </div>
+  </div>
+  <div class="status-badge">
+    <span class="status-dot"></span>
+    Live â€” Arduino pĹ™ipojen
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">Projekt â€” NĂˇĹˇlapnĂ˝ generĂˇtor</div>
+      <h2>KaĹľdĂ˝ krok<br>generuje <em>energii</em></h2>
+      <p>NĂˇĹˇlapnĂ˝ generĂˇtor elektĹ™iny funguje pomocĂ­ lineĂˇrnĂ­ho dynama a vyrĂˇbĂ­ elektĹ™inu tlakem lidskĂ©ho kroku. Arduino sleduje poÄŤet krokĹŻ, mnoĹľstvĂ­ vygenerovanĂ© energie a pomocĂ­ svÄ›telnĂ˝ch senzorĹŻ automaticky ovlĂˇdĂˇ LED pĂˇsky â€” pĹ™es den ĹˇetĹ™Ă­, v noci svĂ­tĂ­.</p>
+    </div>
+    <div class="tile-visual">
+      <div class="tile-anim">
+        <div class="tile-base">
+          <div class="tile-arrow">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <path d="M24 10v28M24 38l-8-8M24 38l8-8" stroke="#00e5a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="energy-line"></div>
+      <div class="tile-label">Tlak â†’ ElektĹ™ina</div>
+    </div>
+  </section>
+
+  <!-- STAT CARDS -->
+  <div class="section-label">AktuĂˇlnĂ­ data</div>
+  <div class="cards">
+    <div class="card c-steps">
+      <div class="card-delta" id="steps-delta">cekam na Arduino</div>
+      <div class="card-icon">đź‘ź</div>
+      <div class="card-label">PoÄŤet krokĹŻ</div>
+      <div class="card-value" id="steps">0</div>
+      <div class="card-unit">krokĹŻ celkem</div>
+    </div>
+    <div class="card c-energy">
+      <div class="card-delta" id="energy-delta">generovano z kroku</div>
+      <div class="card-icon">âšˇ</div>
+      <div class="card-label">Celkem vygenerovĂˇno</div>
+      <div class="card-value" id="energy">0.0000</div>
+      <div class="card-unit">Wh celkem</div>
+    </div>
+    <div class="card c-battery">
+      <div class="card-icon">đź”‹</div>
+      <div class="card-label">Stav baterie</div>
+      <div class="card-value" id="battery">0</div>
+      <div class="card-unit">% kapacity</div>
+      <div class="battery-bar-wrap">
+        <div class="battery-bar-fill" id="batbar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS + LIGHT STATUS -->
+  <div class="chart-grid">
+    <div class="panel">
+      <div class="panel-title">
+        Kroky za poslednĂ­ch 7 dnĂ­
+        <span>tĂ˝dennĂ­ pĹ™ehled</span>
+      </div>
+      <div class="bar-chart" id="barchart"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">SvÄ›telnĂ˝ senzor</div>
+      <div class="light-status">
+        <div class="light-row">
+          <span>LED pasky</span>
+          <strong id="ledtext">cekam</strong>
+          <div class="light-indicator off" id="ledind"></div>
+        </div>
+        <div class="light-row">
+          <span>Svetlo</span>
+          <strong id="luxval">0 lux</strong>
+        </div>
+        <div class="light-row">
+          <span>Napeti</span>
+          <strong id="voltageval">0.00 V</strong>
+        </div>
+        <div class="light-row">
+          <span>Proud</span>
+          <strong id="currentval">0.0 mA</strong>
+        </div>
+        <div class="light-row">
+          <span>Zdroj dat</span>
+          <strong id="sourceval">Arduino MQTT</strong>
+        </div>
+        <div class="light-row" style="font-family:'Space Mono',monospace; font-size:.7rem; color:var(--muted); flex-direction:column; align-items:flex-start; gap:6px;">
+          <span>Logika senzoru:</span>
+          <span>Skrz den â†’ baterie se nabĂ­jĂ­</span>
+          <span>V noci â†’ LED pĂˇsky svĂ­tĂ­</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <div class="section-label">Jak to funguje</div>
+    <div class="steps-flow">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-icon">đźš¶</div>
+        <div class="step-text">Krok na dlaĹľdici stlaÄŤĂ­ mechanismus</div>
+        <div class="step-arrow">â€ş</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-icon">đź§˛</div>
+        <div class="step-text">LineĂˇrnĂ­ dynamo generuje stĹ™Ă­davĂ˝ proud</div>
+        <div class="step-arrow">â€ş</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-icon">đź”Ś</div>
+        <div class="step-text">UsmÄ›rĹovaÄŤ pĹ™evede na stejnosmÄ›rnĂ˝ proud, mÄ›niÄŤ upravĂ­ napÄ›tĂ­</div>
+        <div class="step-arrow">â€ş</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-icon">đź”‹</div>
+        <div class="step-text">Energie se uklĂˇdĂˇ do baterie</div>
+        <div class="step-arrow">â€ş</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-icon">đź“ˇ</div>
+        <div class="step-text">Arduino odesĂ­lĂˇ data pĹ™es MQTT na web</div>
+        <div class="step-arrow">â€ş</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-note">Projekt ĹľĂˇka â€” SOĹ  &amp; SOU | <strong>KinetickĂˇ DlaĹľdice v1.0</strong></div>
+  <div class="footer-note">PoslednĂ­ aktualizace: <span id="lastupdate"></span></div>
+</footer>
+
+<script>
+  const API = window.location.protocol === 'file:' ? 'http://localhost:3000' : window.location.origin;
+
+  // â”€â”€ ÄŚas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  function updateTime() {
+    const now = new Date();
+    document.getElementById('lastupdate').textContent =
+      now.toLocaleTimeString('cs-CZ', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  // â”€â”€ NaÄŤti aktuĂˇlnĂ­ data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async function fetchLatest() {
+    try {
+      const res = await fetch(`${API}/api/latest`, { cache: 'no-store' });
+      const d = await res.json();
+
+      if (!d || d.steps === undefined) {
+        document.getElementById('steps-delta').textContent = 'cekam na data z Arduino';
+        document.getElementById('sourceval').textContent = 'bez dat';
+        return;
+      }
+
+      const steps = Number(d.steps) || 0;
+      const energy = Number(d.energy_wh) || 0;
+      const voltage = Number(d.voltage_v) || 0;
+      const current = Number(d.current_ma) || 0;
+      const lux = Number(d.lux) || 0;
+      const ledOn = d.led_on == 1 || d.led_on === true;
+
+      document.getElementById('steps').textContent = steps.toLocaleString('cs-CZ');
+      document.getElementById('energy').textContent = energy.toFixed(5);
+      document.getElementById('steps-delta').textContent = `Arduino: ${steps.toLocaleString('cs-CZ')} kroku`;
+      document.getElementById('energy-delta').textContent = `generovano: ${energy.toFixed(5)} Wh`;
+
+      const pct = Math.min(100, Math.max(0, Math.round((voltage - 3.5) / 0.7 * 100)));
+      document.getElementById('battery').textContent = pct;
+      document.getElementById('batbar').style.width = pct + '%';
+      document.getElementById('luxval').textContent = `${lux.toFixed(1)} lux`;
+      document.getElementById('voltageval').textContent = `${voltage.toFixed(2)} V`;
+      document.getElementById('currentval').textContent = `${current.toFixed(1)} mA`;
+      document.getElementById('sourceval').textContent = d.source === 'mqtt' ? 'Arduino -> ESP -> MQTT' : (d.source || 'API');
+
+      const ledInd = document.getElementById('ledind');
+      ledInd.className = ledOn ? 'light-indicator on' : 'light-indicator off';
+      document.getElementById('ledtext').textContent = ledOn ? 'sviti' : 'vypnuto';
+
+      if (d.recorded_at) {
+        document.getElementById('lastupdate').textContent = new Date(d.recorded_at).toLocaleTimeString('cs-CZ', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      }
+    } catch (e) {
+      document.getElementById('steps-delta').textContent = 'server neni dostupny';
+      console.warn('API nedostupne:', e.message);
+    }
+  }
+
+  // â”€â”€ NaÄŤti tĂ˝dennĂ­ graf â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  async function fetchWeek() {
+    try {
+      const res = await fetch(`${API}/api/week`, { cache: 'no-store' });
+      const rows = await res.json();
+
+      const chart = document.getElementById('barchart');
+      chart.innerHTML = '';
+
+      if (!rows.length) return;
+
+      const maxVal = Math.max(...rows.map(r => r.steps));
+
+      rows.forEach((r, i) => {
+        const date = new Date(r.day);
+        const dayNames = ['Ne','Po','Ăšt','St','ÄŚt','PĂˇ','So'];
+        const label = dayNames[date.getDay()];
+        const heightPct = maxVal > 0 ? (r.steps / maxVal) * 100 : 0;
+        const isLast = i === rows.length - 1;
+
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `
+          <div class="bar" style="height:0;background:${isLast ? '#00e5a0' : '#1a4a3a'};" data-val="${Number(r.steps).toLocaleString('cs-CZ')} krokĹŻ"></div>
+          <div class="bar-day">${label}</div>
+        `;
+        chart.appendChild(col);
+
+        const bar = col.querySelector('.bar');
+        setTimeout(() => {
+          bar.style.transition = `height .6s cubic-bezier(.4,0,.2,1) ${i * .08}s`;
+          bar.style.height = heightPct + '%';
+        }, 50);
+      });
+
+    } catch (e) {
+      console.warn('API nedostupnĂ© (week):', e.message);
+      // fallback â€” fake data pokud API nefunguje
+      const days = ['Po','Ăšt','St','ÄŚt','PĂˇ','So','Ne'];
+      const vals = [1840,3210,2750,4100,3890,5200,8432];
+      const maxVal = Math.max(...vals);
+      const chart = document.getElementById('barchart');
+      chart.innerHTML = '';
+      const colors = ['#1a4a3a','#1a4a3a','#1a4a3a','#1d5040','#1d5040','#1f5a48','#00e5a0'];
+      days.forEach((d,i) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `
+          <div class="bar" style="height:${(vals[i]/maxVal)*100}%;background:${colors[i]};" data-val="${vals[i].toLocaleString('cs-CZ')} krokĹŻ"></div>
+          <div class="bar-day">${d}</div>
+        `;
+        chart.appendChild(col);
+      });
+    }
+  }
+
+  // â”€â”€ Start â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  fetchLatest();
+  fetchWeek();
+  setInterval(fetchLatest, 5000);  // refresh kaĹľdĂ˝ch 5s
+  setInterval(fetchWeek, 60000);   // graf kaĹľdou minutu
+</script>
+</body>
+</html>
+
